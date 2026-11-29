@@ -1,0 +1,29 @@
+// Nodra Clay: brand tokens. Change the brand here, never in components.
+
+// Palette
+$bone: #F4EEE6;          // page background
+$bone-deep: #EAE1D5;     // sunken surfaces, placeholders
+$paper: #FBF8F3;         // cards, inputs
+$terracotta: #B5654A;    // brand accent (large type, rules, badges)
+$terracotta-deep: #9A5039; // buttons + links (white text passes AA 5.9:1)
+$cocoa: #2B211C;         // ink
+$cocoa-soft: #5A4A40;    // secondary text (7:1 on bone)
+$sage: #8A9A7B;          // calm accent
+$sage-deep: #56644A;     // success text on light
+$danger-ink: #A3312A;
+$line: rgba(43, 33, 28, 0.14);
+$line-strong: rgba(43, 33, 28, 0.28);
+
+// Type
+$font-sans: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+// Latin glyphs come from Cormorant, Arabic glyphs fall through to Amiri
+$font-serif: "Cormorant Garamond", "Amiri", Georgia, "Times New Roman", serif;
+
+// Layout
+$header-h: 72px;
+$header-h-sm: 60px;
+$bottom-nav-h: 64px;
+$bp-nav: 900px;      // below this: compact header + drawer + bottom nav
+
+// Motion
+$ease-out: cubic-bezier(0.22, 1, 0.36, 1);

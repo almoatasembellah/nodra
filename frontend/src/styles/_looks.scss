@@ -1,0 +1,58 @@
+// ───────────────────────── Looks / Runway
+.looks-head { padding-block: clamp(1.75rem, 4vw, 3rem) 1rem; .lead { max-width: 640px; } }
+.looks-empty { padding-block: 2rem 5rem; }
+
+// pieces list bits shared with the admin builder
+.lp-num {
+  width: 26px; height: 26px; display: grid; place-items: center; background: $cocoa; color: $bone; font-size: .8125rem; font-weight: 700; margin-top: .15rem;
+  .lp-row.is-hl & { background: $terracotta-deep; }
+}
+.lp-thumb { display: block; width: 64px; aspect-ratio: 3 / 4; background: $bone-deep; overflow: hidden;
+  img, .ph-media { display: block; width: 100%; height: 100%; object-fit: cover; } }
+
+// ───────────────────────── Admin: Looks Builder
+.look-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 1rem; }
+.look-card { min-width: 0; background: $paper; border: 1px solid $line; display: grid; grid-template-rows: auto 1fr; }
+.lc-media { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 4; background: linear-gradient(to bottom, $paper, $bone-deep); overflow: hidden;
+  img { position: absolute; inset: 8px; width: calc(100% - 16px); height: calc(100% - 16px); object-fit: contain; object-position: 50% 100%; } }
+.lc-noimg { color: $cocoa-soft; font-size: .9375rem; }
+.lc-body { min-width: 0; padding: .9rem 1rem 1rem; display: grid; gap: .5rem; }
+.lc-name { min-width: 0; font-family: $font-serif; font-size: 1.3rem; color: $cocoa; text-decoration: none; overflow-wrap: anywhere; &:hover { color: $terracotta-deep; } }
+.lc-meta { display: flex; flex-wrap: wrap; gap: .5rem .75rem; align-items: center; font-size: .9375rem; }
+.lc-bundle { color: $sage-deep; font-weight: 700; /* rtl:ignore */ direction: ltr; unicode-bidi: isolate; }
+.lc-order { display: flex; align-items: center; gap: .25rem; .num { margin-inline-start: auto; font-family: $font-serif; font-size: 1.3rem; color: $terracotta-deep; } }
+
+.look-builder { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 1rem; align-items: start; }
+.lb-hint { display: flex; align-items: center; gap: .4rem; font-weight: 600; color: $terracotta-deep; margin-bottom: .6rem; }
+.lb-stage { display: grid; place-items: center; background: linear-gradient(to bottom, $paper, $bone-deep); padding: 1rem; margin-bottom: .75rem; }
+.lb-frame { position: relative; display: inline-block; max-width: 100%; /* rtl:ignore */ direction: ltr; cursor: crosshair; user-select: none;
+  img { display: block; max-width: 100%; max-height: 70dvh; width: auto; height: auto; pointer-events: none; }
+  &:focus-visible { outline: 3px solid rgba($terracotta, .55); outline-offset: 4px; } }
+.lb-photo .img-picker .ip-box { display: none; } // the big frame above is the preview
+.lb-list { list-style: none; margin: 0 0 1rem; padding: 0; }
+.lb-row {
+  display: grid; grid-template-columns: auto 56px minmax(0, 1fr) auto; gap: .75rem; align-items: start; padding: .75rem .5rem; border-bottom: 1px solid $line; margin-inline: -.5rem;
+  &.is-sel { background: rgba($terracotta, .09); .lp-num { background: $terracotta-deep; } }
+  .lp-thumb { width: 56px; }
+}
+.lb-pick { padding: 0; border: 0; background: none; min-width: 44px; min-height: 44px; display: grid; place-items: center; }
+.lb-body { min-width: 0; display: grid; gap: .3rem; }
+.lb-name { padding: 0; border: 0; background: none; color: $cocoa; font-weight: 600; text-align: start; overflow-wrap: anywhere; min-height: 28px; }
+.lb-color { max-width: 240px; min-height: 44px; font-size: 1rem; }
+.lb-tools { display: flex; gap: .15rem; }
+.lb-search { border-top: 1px solid $line; padding-top: 1rem; }
+.lb-results { list-style: none; margin: .5rem 0 0; padding: 0; max-height: 360px; overflow-y: auto; border: 1px solid $line;
+  li + li { border-top: 1px solid $line; }
+  button { width: 100%; display: flex; align-items: center; gap: .75rem; padding: .5rem .75rem; min-height: 56px; border: 0; background: $paper; color: $cocoa; text-align: start;
+    &:hover:not(:disabled) { background: rgba($terracotta, .07); }
+    &:disabled { opacity: .55; cursor: default; } }
+  .lp-thumb { width: 40px; flex: none; }
+  .nm { flex: 1 1 auto; font-weight: 600; }
+}
+@media (max-width: 991.98px) {
+  .look-builder { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 575.98px) {
+  .lb-row { grid-template-columns: auto 48px minmax(0, 1fr); .lp-thumb { width: 48px; } }
+  .lb-tools { grid-column: 3; }
+}

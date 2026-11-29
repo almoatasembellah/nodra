@@ -1,0 +1,71 @@
+// Bootstrap 5.3 variables, mapped to Nodra Clay tokens (must load before bootstrap)
+@import "tokens";
+
+$primary: $terracotta-deep;
+$secondary: $cocoa-soft;
+$success: $sage-deep;
+$info: $sage;
+$warning: #C08A2E;
+$danger: $danger-ink;
+$light: $bone;
+$dark: $cocoa;
+
+$body-bg: $bone;
+$body-color: $cocoa;
+$body-secondary-color: $cocoa-soft;
+$border-color: $line;
+$link-color: $terracotta-deep;
+$link-hover-color: $cocoa;
+$link-decoration: none;
+
+// Radius 0 everywhere (brand rule)
+$enable-rounded: false;
+$enable-shadows: false;
+$border-radius: 0;
+$border-radius-sm: 0;
+$border-radius-lg: 0;
+$border-radius-xl: 0;
+$border-radius-xxl: 0;
+$border-radius-pill: 0;
+
+// Type: readable, roomy
+$font-family-sans-serif: $font-sans;
+$font-size-root: 16px;
+$font-size-base: 1.0625rem;   // 17px body
+$line-height-base: 1.7;
+$headings-font-family: $font-serif;
+$headings-font-weight: 600;
+$headings-line-height: 1.15;
+$headings-color: $cocoa;
+$h1-font-size: 3rem;
+$h2-font-size: 2.25rem;
+$h3-font-size: 1.75rem;
+$small-font-size: 0.9375rem;
+
+// Buttons + inputs (44px+ touch targets, 16px+ text so iPhone doesn't zoom)
+$input-btn-padding-y: 0.8rem;
+$input-btn-padding-x: 1.1rem;
+$input-btn-font-size: 1rem;
+$btn-padding-x: 1.75rem;
+$btn-font-weight: 600;
+$btn-focus-width: 3px;
+$input-bg: $paper;
+$input-border-color: $line-strong;
+$input-focus-border-color: $terracotta;
+$input-focus-box-shadow: 0 0 0 3px rgba($terracotta, 0.22);
+$input-placeholder-color: rgba($cocoa, 0.45);
+$form-label-font-weight: 600;
+$form-label-margin-bottom: 0.4rem;
+$form-check-input-width: 1.25em;
+$form-check-input-checked-bg-color: $terracotta-deep;
+$form-check-input-checked-border-color: $terracotta-deep;
+$form-feedback-invalid-color: $danger-ink;
+
+$card-bg: $paper;
+$card-border-color: $line;
+$card-spacer-y: 1.5rem;
+$card-spacer-x: 1.5rem;
+
+$container-max-widths: (sm: 540px, md: 720px, lg: 960px, xl: 1200px, xxl: 1360px);
+$grid-gutter-width: 2rem;
+$min-contrast-ratio: 4.5;

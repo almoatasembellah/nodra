@@ -1,0 +1,10 @@
+# README.md contains local credentials: keep it out of public repos and deploy packages
+README.md
+
+# Hostinger package output: holds your data and the app key, never commit or share
+deploy/out/
+deploy/_stage/
+deploy/_t/
+
+# Local test photos and files (not part of the app)
+test-media/
