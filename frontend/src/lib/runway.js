@@ -668,7 +668,10 @@ export class RunwayController {
         const prevGoal = this._wrapN(b.g)
         const goal = this._wrapN(b.a - this._target)
         if (this._reducedMotion) { b.g = goal; b.x = goal; b.vel = 0; b.trip = false; continue }
-        if (Math.abs(goal - prevGoal) > this._N / 2) { b.trip = true; b.from = b.x }
+        // Loop round the queue only when the model really has to: compare with where it actually is,
+        // not its wrapped position (the entrance start a + 1.15 wraps the last copy to ~0.15 and would
+        // send it through the front spot, on top of the first model)
+        if (Math.abs(goal - prevGoal) > this._N / 2 && Math.abs(goal - b.x) > this._N / 2) { b.trip = true; b.from = b.x }
         const tau = this._dragging ? 0.016 : b.trip ? 0.1 : 0.03 + 0.04 * Math.min(goal, 4)
         b.g += (goal - b.g) * (1 - Math.exp(-dt / tau))
         if (Math.abs(goal - b.g) < 0.0004) b.g = goal

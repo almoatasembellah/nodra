@@ -17,16 +17,19 @@ import '../styles/runway.css'
 /** Ring bodies: each look appears more than once so the ring is always full. */
 const ringSize = (n) => n * Math.max(1, Math.ceil(12 / n))
 
-/** Natural aspect of each look photo (pins are % of the photo, so the figure must match it). */
+/**
+ * Natural aspect of each look photo (pins are % of the photo, so the figure must match it).
+ * The API sends it (image_ar), so the runway shows at once; only a photo without one is downloaded first.
+ */
 function loadAspects(looks) {
-  return Promise.all(looks.map((l) => new Promise((resolve) => {
+  return Promise.all(looks.map((l) => (l.image_ar > 0 ? Promise.resolve(l.image_ar) : new Promise((resolve) => {
     const img = new Image()
     const done = (ar) => { clearTimeout(timer); resolve(ar) }
     const timer = setTimeout(() => done(0.5625), 5000)
     img.onload = () => done(img.naturalWidth && img.naturalHeight ? img.naturalWidth / img.naturalHeight : 0.5625)
     img.onerror = () => done(0.5625)
     img.src = l.image
-  })))
+  }))))
 }
 
 /** One piece: the colour worn in the look, its variants and sizes. */
@@ -147,7 +150,7 @@ const Runway = memo(function Runway({ looks }) {
                       <span className="rw__shadow"></span>
                       <div className="rw__figure" style={{ '--rw-ar': l.ar }}>
                         <div className="rw__art">
-                          <img src={l.image} loading={a < n ? 'eager' : 'lazy'} decoding="async" draggable="false" data-model-image alt={l.name} />
+                          <img src={l.image} loading={a < n ? 'eager' : 'lazy'} fetchPriority={a < 3 ? 'high' : 'low'} decoding="async" draggable="false" data-model-image alt={l.name} />
                           <button type="button" className="rw__hit" data-rw-go={i} aria-label={lookLabel(i)} tabIndex={-1}></button>
                         </div>
                       </div>
@@ -164,7 +167,7 @@ const Runway = memo(function Runway({ looks }) {
                       <span className="rw__shadow"></span>
                       <div className="rw__figure" style={{ '--rw-ar': l.ar }}>
                         <div className="rw__art">
-                          <img src={l.image} loading="eager" decoding="async" draggable="false" data-model-image alt={l.name} />
+                          <img src={l.image} loading="eager" fetchPriority={i === 0 ? 'high' : 'low'} decoding="async" draggable="false" data-model-image alt={l.name} />
                           <button type="button" className="rw__zoom" data-rw-zoom aria-label={t('looks.openLook', { name: l.name })} tabIndex={i === 0 ? 0 : -1}></button>
                           <div className="rw__pins">
                             {infos[i].filter((f) => f.pin && f.pin.x != null).map((f) => (

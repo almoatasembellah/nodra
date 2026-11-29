@@ -133,7 +133,7 @@ MAIL_PORT=465
 MAIL_SCHEME=smtps
 MAIL_USERNAME=
 MAIL_PASSWORD=
-MAIL_FROM_ADDRESS=
+MAIL_FROM_ADDRESS=no-reply@$LiveHost
 MAIL_FROM_NAME=Nodra
 # Where new-order alerts go (comma separated)
 STORE_NOTIFY_EMAILS=
