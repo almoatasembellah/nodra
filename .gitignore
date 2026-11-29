@@ -1,5 +1,5 @@
 # README.md contains local credentials: keep it out of public repos and deploy packages
-README.md
+/README.md
 
 # Hostinger package output: holds your data and the app key, never commit or share
 deploy/out/
