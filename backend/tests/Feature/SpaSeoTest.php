@@ -47,6 +47,15 @@ class SpaSeoTest extends TestCase
             ->assertDontSee('<title>x</title>', false);
     }
 
+    public function test_pages_carry_a_share_image_for_link_previews(): void
+    {
+        $this->get('/')->assertOk()
+            ->assertSee('<meta property="og:site_name" content="نُدرة">', false)
+            ->assertSee('/og-image.jpg?v=', false)
+            ->assertSee('<meta property="og:image:width" content="1200">', false)
+            ->assertSee('<meta name="twitter:image"', false);
+    }
+
     public function test_english_meta_and_ltr_with_lang_param(): void
     {
         $this->get('/?lang=en')->assertOk()

@@ -43,7 +43,7 @@ class SpaController extends Controller
             '<link rel="alternate" hreflang="ar" href="'.e($url).'">',
             '<link rel="alternate" hreflang="en" href="'.e($url.'?lang=en').'">',
             '<meta property="og:type" content="'.($meta['og_type'] ?? 'website').'">',
-            '<meta property="og:site_name" content="Nodra">',
+            '<meta property="og:site_name" content="'.($locale === 'ar' ? 'نُدرة' : 'Nodra').'">',
             '<meta property="og:title" content="'.e($meta['title']).'">',
             '<meta property="og:description" content="'.e($meta['description']).'">',
             '<meta property="og:url" content="'.e($url).'">',
@@ -52,6 +52,19 @@ class SpaController extends Controller
         ];
         if (! empty($meta['image'])) {
             $tags[] = '<meta property="og:image" content="'.e($meta['image']).'">';
+        } else {
+            // Share card for WhatsApp, Facebook, X…: a branded 1200×630 image (public/og-image.jpg)
+            $card = $base.'/og-image.jpg?v='.(@filemtime(public_path('og-image.jpg')) ?: 1);
+            $alt = $locale === 'ar' ? 'نُدرة — لوكات كاملة من راسك لرجلك' : 'Nodra — complete looks, head to toe';
+            array_push($tags,
+                '<meta property="og:image" content="'.e($card).'">',
+                '<meta property="og:image:secure_url" content="'.e($card).'">',
+                '<meta property="og:image:type" content="image/jpeg">',
+                '<meta property="og:image:width" content="1200">',
+                '<meta property="og:image:height" content="630">',
+                '<meta property="og:image:alt" content="'.e($alt).'">',
+                '<meta name="twitter:image" content="'.e($card).'">',
+            );
         }
         if ($status === 404) {
             $tags[] = '<meta name="robots" content="noindex">';
