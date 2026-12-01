@@ -70,6 +70,7 @@ export class RunwayController {
     this._speed = Number(root.dataset.speed || 5000)
     this._autoplayWanted = root.dataset.autoplay === 'true'
     this._hasBlur = root.dataset.blur === 'true'
+    this._noHover = window.matchMedia('(hover: none)').matches
     this._desktopStyle = root.dataset.style || 'ring'
     this._mobileStyle = root.dataset.mstyle || 'classic'
     this._fit = root.dataset.fit === 'true'
@@ -111,6 +112,7 @@ export class RunwayController {
     this._fs = 1.08
     this._mode = window.innerWidth <= PHONE ? this._mobileStyle : this._desktopStyle
     this._openSheet = null
+    this._panelPending = -1
     this._sheetHost = null
 
     for (const img of root.querySelectorAll('img[data-model-image]')) decodeImg(img)
@@ -151,6 +153,7 @@ export class RunwayController {
   _wrapN(v) { return ((v % this._N) + this._N) % this._N }
   _wrapn(v) { return ((v % this._n) + this._n) % this._n }
   _mobile() { return window.innerWidth <= PHONE }
+  get _touch() { return this._noHover || this._mobile() }
   /** stage x (computed left-to-right) → screen x, mirrored in Arabic */
   _sx(x) { return this._dir === 1 ? x : this._stageW - x }
 
@@ -577,6 +580,7 @@ export class RunwayController {
     if (this._still === on) return
     this._still = on
     this.root.classList.toggle('rw--still', on)
+    if (on && this._panelPending >= 0) this._showPanel(this._panelPending)
   }
 
   _setIndex(i, silent) {
@@ -614,6 +618,18 @@ export class RunwayController {
       tk.setAttribute('aria-current', idx === i ? 'true' : 'false')
       tk.classList.toggle('is-past', idx < i)
     })
+    if (this._touch && !this._still) { this._panelPending = i; return this._afterIndex() }
+    this._showPanel(i)
+    this._afterIndex()
+  }
+
+  _afterIndex() {
+    this._clearHot()
+    if (this._playing) this._restartAutoBar()
+  }
+
+  _showPanel(i) {
+    this._panelPending = -1
     for (const p of this._panels) {
       p.hidden = Number(p.getAttribute('data-rw-panel')) !== i
       p.classList.remove('is-in')
@@ -629,8 +645,6 @@ export class RunwayController {
         this._piecesEl.classList.add('is-swap')
       }
     }
-    this._clearHot()
-    if (this._playing) this._restartAutoBar()
   }
 
   _kick() {
@@ -647,9 +661,16 @@ export class RunwayController {
     let moving = this._dragging
 
     if (this._mode === 'ring') {
-      if (this._dragging || this._reducedMotion) {
+      if (this._reducedMotion) {
         this._cur = this._target
         this._vel = 0
+      } else if (this._dragging) {
+        // follow the finger with a short ease: touch events arrive unevenly on phones,
+        // so copying each one straight to the ring makes it judder
+        const d = this._target - this._cur
+        this._cur += d * (1 - Math.exp(-dt / 0.045))
+        this._vel = d / 0.045
+        if (Math.abs(d) > 0.0005) moving = true
       } else {
         const h = dt / 3
         for (let s = 0; s < 3; s++) {
@@ -705,13 +726,21 @@ export class RunwayController {
     if (x + half < -4 || x - half > W + 4) op = 0
     const el = b.el
     el.style.transform = `translate3d(${x.toFixed(1)}px, ${(-bottom).toFixed(1)}px, 0) translateX(-50%) scale(${scale.toFixed(4)})`
-    el.style.opacity = op.toFixed(3)
-    el.style.zIndex = String(z)
-    el.style.visibility = op < 0.01 ? 'hidden' : 'visible'
-    el.style.pointerEvents = op < 0.5 ? 'none' : 'auto'
-    if (this._hasBlur) {
-      const v = Math.round(blur * 10) / 10
-      const f = v <= 0.05 ? '' : `blur(${v.toFixed(1)}px)`
+    // Only touch the other properties when they really change: writing z-index, visibility or
+    // filter every frame makes the browser restyle and repaint each model on every frame,
+    // which phones can't keep up with (the motion stutters)
+    const o = op.toFixed(2)
+    if (o !== b.lastOp) { b.lastOp = o; el.style.opacity = o }
+    if (z !== b.lastZ) { b.lastZ = z; el.style.zIndex = String(z) }
+    const vis = op < 0.01 ? 'hidden' : 'visible'
+    if (vis !== b.lastVis) { b.lastVis = vis; el.style.visibility = vis }
+    const pe = op < 0.5 ? 'none' : 'auto'
+    if (pe !== b.lastPe) { b.lastPe = pe; el.style.pointerEvents = pe }
+    if (this._hasBlur && vis === 'visible') {
+      // phones: coarser blur steps so the filter is redrawn a few times per move, not every frame
+      const stepB = this._touch ? 0.75 : 0.1
+      const v = Math.round(Math.min(blur, this._touch ? 3 : 99) / stepB) * stepB
+      const f = v <= 0.05 ? '' : `blur(${v.toFixed(2)}px)`
       if (f !== b.lastBlur) { b.lastBlur = f; el.style.filter = f }
     }
   }
@@ -740,9 +769,16 @@ export class RunwayController {
         const bottom = H - (horizon + (floor - horizon) * persp)
         const blur = sl <= 1 ? 1.8 * sl : Math.min(1.8 + (sl - 1) * 2, 6.5)
         let op = clamp((Math.cos(phi) + 0.55) / 0.3, 0, 1)
+        // phones: only the front model and two on each side, the rest are off-screen anyway
+        // and each extra blurred layer costs the phone's GPU on every frame
+        if (this._touch) op = Math.min(op, clamp((2.7 - sl) / 0.5, 0, 1))
         if (this._still && sl < 0.02) op = 0 // the hero layer takes over
-        this._put(b, x, bottom, scale, op, blur, Math.round(scale * 1000))
+        b.r = { x, bottom, scale, op, blur }
       }
+      // stacking order by rank (nearest on top): it only changes when two models swap places,
+      // instead of a new z-index for every model on every frame
+      const order = this._bodies.slice().sort((p, q) => p.r.scale - q.r.scale)
+      order.forEach((b, rank) => this._put(b, b.r.x, b.r.bottom, b.r.scale, b.r.op, b.r.blur, 100 + rank))
       return
     }
 
