@@ -125,7 +125,7 @@ const Runway = memo(function Runway({ looks }) {
     <section
       ref={root}
       className="rw rw--add-icon rw--popup rw--list has-dividers has-border"
-      data-blur="true" data-style="ring" data-mstyle="classic" data-fit="true"
+      data-blur="true" data-style="ring" data-mstyle="ring" data-fit="true"
       data-mheight-vh="109" data-autoplay="true" data-speed="5000"
       style={{ '--rw-panel-w': '380px', '--rw-progress': (1 / n).toFixed(3) }}
     >
