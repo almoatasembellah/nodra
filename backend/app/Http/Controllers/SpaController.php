@@ -73,7 +73,7 @@ class SpaController extends Controller
     private function pageMeta(string $path, string $locale, string $base): array
     {
         $default = config("nodra.seo.$locale");
-        $brand = $locale === 'ar' ? 'نودرا' : 'Nodra';
+        $brand = $locale === 'ar' ? 'نُدرة' : 'Nodra';
         $tr = fn ($m, $f) => $m->{"{$f}_{$locale}"} ?: ($m->{"{$f}_ar"} ?: $m->{"{$f}_en"});
         $clip = fn (?string $s) => Str::limit(trim(preg_replace('/\s+/u', ' ', strip_tags((string) $s))), 160);
 
@@ -143,7 +143,7 @@ class SpaController extends Controller
 
         if ($path === 'looks') {
             return ['title' => ($locale === 'ar' ? 'اللوكات' : 'Looks').' | '.$brand,
-                'description' => $locale === 'ar' ? 'لوكات كاملة من نودرا: شوفي اللوك، دوسي على أي قطعة، واختاري مقاسك.' : 'Complete Nodra looks: explore a look, tap any piece and pick your size.'];
+                'description' => $locale === 'ar' ? 'لوكات كاملة من نُدرة: شوفي اللوك، دوسي على أي قطعة، واختاري مقاسك.' : 'Complete Nodra looks: explore a look, tap any piece and pick your size.'];
         }
 
         if ($path === 'shop') {

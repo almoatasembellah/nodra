@@ -128,7 +128,7 @@ class ContentReviewsWishlistTest extends TestCase
         File::ensureDirectoryExists(dirname($shell));
         file_put_contents($shell, '<!doctype html><html lang="ar" dir="rtl"><head><!--seo--><title>x</title><!--/seo--></head><body></body></html>');
         try {
-            $this->get('/page/faq')->assertOk()->assertSee('<title>أسئلة | نودرا</title>', false);
+            $this->get('/page/faq')->assertOk()->assertSee('<title>أسئلة | نُدرة</title>', false);
             $this->get('/page/returns')->assertNotFound();
             $this->get('/sitemap.xml')->assertSee('/page/faq', false)->assertDontSee('/page/returns', false);
         } finally {

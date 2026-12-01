@@ -23,14 +23,14 @@ final class HomeLayout
                 'type' => 'hero', 'enabled' => true, 'image' => null,
                 'eyebrow_ar' => 'مجموعة الموسم', 'eyebrow_en' => "The season's edit",
                 'title_ar' => 'قطع تتلبس كتير، وتتحكى أكتر', 'title_en' => "Pieces you'll wear often, and talk about more",
-                'text_ar' => 'نودرا بتختار كل قطعة بإيدها: خامات حلوة، قصّات هادية، وكميات قليلة.',
+                'text_ar' => 'نُدرة بتختار كل قطعة بإيدها: خامات حلوة، قصّات هادية، وكميات قليلة.',
                 'text_en' => 'Nodra hand-picks every piece: good fabrics, quiet cuts, small runs.',
                 'cta_label_ar' => 'تسوّقي الجديد', 'cta_label_en' => 'Shop new in', 'cta_link' => '/shop',
                 'cta2_label_ar' => 'شوفي اللوكات', 'cta2_label_en' => 'See the looks', 'cta2_link' => '/looks',
             ],
             [
                 'type' => 'featured', 'enabled' => true, 'limit' => 8,
-                'title_ar' => 'مختارات نودرا', 'title_en' => 'The Nodra edit',
+                'title_ar' => 'مختارات نُدرة', 'title_en' => 'The Nodra edit',
                 'subtitle_ar' => 'قطع اخترناها لك الموسم ده.', 'subtitle_en' => 'Pieces we picked for you this season.',
             ],
             [

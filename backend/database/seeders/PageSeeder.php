@@ -14,8 +14,8 @@ class PageSeeder extends Seeder
     public function run(): void
     {
         $pages = [
-            'about' => ['عن نودرا', 'About Nodra',
-                "# حكاية نودرا\n\nنودرا متجر أزياء حريمي مصري. بنختار كل قطعة بإيدنا، بخامات حلوة وكميات قليلة.\n\n## إحنا بنهتم بإيه\n\n- قصّات مريحة تتلبس كتير\n- خامات بنجربها بنفسنا\n- صراحة في المقاسات والمخزون\n\n(النص ده مؤقت — غيّريه من لوحة التحكم ← الصفحات.)",
+            'about' => ['عن نُدرة', 'About Nodra',
+                "# حكاية نُدرة\n\nنُدرة متجر أزياء حريمي مصري. بنختار كل قطعة بإيدنا، بخامات حلوة وكميات قليلة.\n\n## إحنا بنهتم بإيه\n\n- قصّات مريحة تتلبس كتير\n- خامات بنجربها بنفسنا\n- صراحة في المقاسات والمخزون\n\n(النص ده مؤقت — غيّريه من لوحة التحكم ← الصفحات.)",
                 "# The Nodra story\n\nNodra is an Egyptian womenswear store. We hand-pick every piece: good fabrics, small runs.\n\n## What we care about\n\n- Comfortable cuts you'll wear often\n- Fabrics we test ourselves\n- Honest sizing and stock\n\n(Placeholder text — edit it from Dashboard → Pages.)"],
             'shipping' => ['الشحن والتوصيل', 'Shipping & delivery',
                 "# الشحن والتوصيل\n\nبنوصّل لكل محافظات مصر. سعر الشحن ومدة التوصيل بيظهروا في صفحة إتمام الطلب أول ما تختاري محافظتك.\n\n## المدة\n\n- القاهرة والجيزة: 1–3 أيام عمل\n- باقي المحافظات: 2–7 أيام عمل\n\nهنكلمك قبل الشحن عشان نأكد الطلب والميعاد.\n\n(النص ده مؤقت.)",

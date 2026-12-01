@@ -2,7 +2,7 @@
 
 # NODRA
 
-**An Arabic-first womenswear store built around one page: a 3D runway of complete looks.**
+**نُدرة · An Arabic-first womenswear store built around one page: a 3D runway of complete looks.**
 
 [**Live site → nodra.multiversewebsite.com**](https://nodra.multiversewebsite.com)
 

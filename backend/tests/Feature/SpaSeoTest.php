@@ -41,7 +41,7 @@ class SpaSeoTest extends TestCase
     {
         $res = $this->get('/looks');
         $res->assertOk()
-            ->assertSee('<title>اللوكات | نودرا</title>', false)
+            ->assertSee('<title>اللوكات | نُدرة</title>', false)
             ->assertSee('rel="canonical"', false)
             ->assertSee('hreflang="en"', false)
             ->assertDontSee('<title>x</title>', false);
@@ -69,7 +69,7 @@ class SpaSeoTest extends TestCase
         $p->variants()->create(['stock' => 3]);
 
         $res = $this->get('/product/linen-dress')->assertOk()
-            ->assertSee('<title>فستان كتان | نودرا</title>', false)
+            ->assertSee('<title>فستان كتان | نُدرة</title>', false)
             ->assertSee('"@type":"Product"', false)
             ->assertSee('"priceCurrency":"EGP"', false)
             ->assertSee('InStock', false);

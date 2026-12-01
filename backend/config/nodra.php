@@ -23,8 +23,8 @@ return [
     // Default SEO meta injected into the SPA shell (overridden per page later from the admin)
     'seo' => [
         'ar' => [
-            'title' => 'نودرا | أزياء حريمي',
-            'description' => 'نودرا — قطع أزياء حريمي مختارة بعناية، بتوصيل لكل محافظات مصر والدفع عند الاستلام.',
+            'title' => 'نُدرة | أزياء حريمي',
+            'description' => 'نُدرة — قطع أزياء حريمي مختارة بعناية، بتوصيل لكل محافظات مصر والدفع عند الاستلام.',
         ],
         'en' => [
             'title' => 'Nodra | Womenswear',
